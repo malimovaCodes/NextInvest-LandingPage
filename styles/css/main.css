@@ -1,0 +1,714 @@
+@charset "UTF-8";
+.container {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  /*  ⚠ - А зачем два класса с идентичными стилями задавать? Можно же один переиспользовать */
+}
+.container--content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 2rem;
+}
+.container--centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+@media (max-width: 1490px) {
+  .container {
+    max-width: 900px;
+  }
+}
+@media (max-width: 1180px) {
+  .container {
+    max-width: 750px;
+  }
+  .container__icon-subtract {
+    display: none;
+  }
+}
+@media (max-width: 895px) {
+  .container {
+    max-width: 500px;
+  }
+  .container--chart, .container--apply {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+}
+@media (max-width: 670px) {
+  .container {
+    max-width: 330px;
+  }
+}
+.page {
+  font-family: "JosefinSans-Regular", sans-serif;
+  font-size: 16px;
+  color: var(--color-text-base);
+}
+
+@media (max-width: 1180px) {
+  .page {
+    font-size: 14px;
+  }
+}
+.header {
+  font-family: "JosefinSans-Bold", sans-serif;
+  padding: 1.5rem 0;
+}
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ✅ Отлично используешь миксины. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: "JosefinSans-Bold", sans-serif;
+  font-size: inherit;
+  background-color: transparent;
+  color: var(--color-accent-secondary);
+  border: 1px solid var(--color-accent-secondary);
+}
+.button--green {
+  background-color: var(--color-accent-primary);
+  color: var(--color-white);
+  border: none;
+}
+.button--red {
+  background-color: transparent;
+  color: var(--color-accent-secondary);
+  border: 1px solid var(--color-accent-secondary);
+}
+.button--large {
+  height: 70px;
+  width: 270px;
+}
+.button--header {
+  height: 50px;
+  padding: 0px 40px;
+}
+.button--view-details {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: var(--color-accent-secondary);
+  color: var(--color-white);
+}
+.button--after-gallery {
+  margin-top: 5rem;
+}
+
+@media (max-width: 1180px) {
+  .button--large {
+    height: 55px;
+    width: 220px;
+  }
+  .button--header {
+    height: 35px;
+    padding: 0px 25px;
+  }
+}
+@media (max-width: 895px) {
+  .button--view-details {
+    height: 50px;
+  }
+}
+.company-name {
+  font-family: "JosefinSans-Bold", sans-serif;
+  font-size: 24px;
+}
+.company-name__accent {
+  color: var(--color-accent-primary);
+}
+
+@media (max-width: 1490px) {
+  .company-name {
+    width: 250px;
+  }
+}
+@media (max-width: 1180px) {
+  .company-name {
+    font-size: 18px;
+    width: 150px;
+  }
+}
+.section {
+  position: relative;
+  z-index: 0;
+  /* ❌ Критично. Вот тут у тебя сложный селектор .section .hero
+     По БЭМу нужно либо сделать .section__hero (если hero - это элемент секции),
+     либо вынести .hero как отдельный блок за пределы .section */
+}
+.section__hero {
+  position: relative;
+  z-index: 0;
+  height: 780px;
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  color: var(--color-white);
+  background-image: linear-gradient(rgba(17, 51, 117, 0.5), rgba(17, 51, 117, 0.5)), url(../../../assets/images/background-photo.jpg);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+.section__title {
+  font-family: "JosefinSans-Bold", sans-serif;
+  font-size: 48px;
+}
+.section__text {
+  font-size: 24px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  max-width: 700px;
+  margin: 1rem 0;
+}
+.section {
+  /* ❌ Критично. Сложный селектор .section .media
+     Нужно либо сделать .section__media, либо вынести .media как отдельный блок */
+}
+.section:nth-of-type(3) {
+  background-color: var(--color-background-section);
+}
+.section:not(:first-of-type) {
+  padding: 150px 0;
+}
+
+@media (max-width: 1180px) {
+  .section:not(:first-of-type) {
+    padding: 100px 0;
+  }
+  .section__title {
+    font-size: 40px;
+  }
+  .section__text {
+    font-size: 20px;
+  }
+}
+@media (max-width: 895px) {
+  .section:not(:first-of-type) {
+    padding: 70px 0;
+  }
+}
+@media (max-width: 670px) {
+  .section .hero {
+    height: 550px;
+  }
+}
+.motto {
+  font-size: 24px;
+}
+.motto--slogan {
+  max-width: 470px;
+  padding: 40px 0;
+}
+.motto--title {
+  font-family: "JosefinSans-Bold", sans-serif;
+  font-size: 60px;
+  max-width: 770px;
+  line-height: 70px;
+  position: relative;
+}
+.motto--title::before {
+  content: "";
+  position: absolute;
+  background-color: var(--color-interactive);
+  top: -180px;
+  left: -155px;
+  border-radius: 100%;
+  z-index: -1;
+  width: 558px;
+  height: 558px;
+  opacity: 0.5;
+}
+
+@media (max-width: 1490px) {
+  .motto--title::before {
+    left: -50px;
+  }
+}
+@media (max-width: 1180px) {
+  .motto {
+    font-size: 20px;
+  }
+  .motto--title {
+    font-size: 50px;
+  }
+  .motto--title::before {
+    top: -120px;
+    left: -70px;
+    width: 470px;
+    height: 470px;
+  }
+}
+@media (max-width: 670px) {
+  .motto {
+    font-size: 18px;
+  }
+  .motto--title {
+    font-size: 30px;
+    line-height: 1.5;
+  }
+  .motto--title::before {
+    top: -20px;
+    left: -20px;
+    width: 320px;
+    height: 320px;
+  }
+}
+.card {
+  position: relative;
+  width: 370px;
+  background-color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 24px 60px var(--color-shadow);
+  position: relative;
+}
+.card__tags {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  gap: 8px;
+  z-index: 5;
+}
+.card__tag {
+  background-color: rgba(255, 255, 255, 0.8);
+  font-size: 10px;
+  color: black;
+  padding: 8px;
+  line-height: 1;
+  font-family: "JosefinSans-Bold", sans-serif;
+}
+.card__photo {
+  position: relative;
+  width: 100%;
+}
+.card__body {
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.card__content, .card__details {
+  font-size: 15px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  text-align: left;
+}
+.card__name {
+  font-family: "JosefinSans-Bold", sans-serif;
+  font-size: 22px;
+}
+.card__place {
+  color: var(--color-text-muted);
+}
+.card__description {
+  padding: 20px 0;
+}
+.card__raised {
+  font-size: 13px;
+}
+.card__raised--strong {
+  font-family: "JosefinSans-Bold", sans-serif;
+  font-size: 15px;
+  color: var(--color-accent-primary);
+}
+.card__progress-bar {
+  width: 100%;
+}
+.card__details {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 0.5rem;
+  white-space: nowrap;
+}
+.card__security-type, .card__investment, .card__maturity, .card__min-investment {
+  text-align: left;
+}
+.card__security-value, .card__investment-value, .card__maturity-value, .card__min-investment-value {
+  text-align: right;
+  font-family: "JosefinSans-Bold", sans-serif;
+}
+.card {
+  /* ❌ Критично. Вот тут у тебя сложный селектор .card .hr
+     По БЭМу нужно использовать классы. Либо сделай .card__hr, либо вынеси .hr как отдельный блок за пределы .card
+     Также обрати внимание, что width задан дважды (строки 102 и 103) - наверное опечатка */
+}
+.card__hr {
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  border-top: 1px solid var(--color-hr);
+  height: 0.5px;
+}
+.card--hovered {
+  box-shadow: 0 80px 120px var(--color-shadow-deep);
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 670px) {
+  .card {
+    width: 300px;
+  }
+  .card__details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+.cards-gallery {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-rows: auto auto;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+@media (max-width: 1180px) {
+  .cards-gallery {
+    grid-template-columns: auto auto;
+    grid-template-rows: auto;
+  }
+}
+@media (max-width: 895px) {
+  .cards-gallery {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.shape {
+  position: absolute;
+  z-index: -1;
+}
+.shape--triangle {
+  bottom: 0;
+  right: 0;
+  z-index: 0;
+}
+.shape--offerings {
+  top: 597px;
+  left: 50px;
+}
+.shape--investors-corner {
+  bottom: -5px;
+  left: 0;
+}
+.shape--investors-circle {
+  top: 0;
+  right: 90px;
+}
+.shape--investors-dots {
+  bottom: 170px;
+  right: 150px;
+}
+.shape--apply {
+  top: 140px;
+  right: 0;
+}
+
+@media (max-width: 1180px) {
+  .shape-img--triangle {
+    height: 300px;
+  }
+  .shape-img--offerings {
+    height: 250px;
+  }
+  .shape-img--investors-corner {
+    height: 300px;
+  }
+  .shape-img--investors-circle {
+    height: 70px;
+  }
+  .shape-img--apply {
+    height: 200px;
+  }
+}
+.footer {
+  background-color: #f3f3f3;
+  padding: 4rem 6rem;
+}
+.footer__container {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 100px;
+  align-items: start;
+}
+.footer__logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+.footer__copyright {
+  font-size: 0.9rem;
+  padding-top: 20px;
+}
+.footer__title {
+  font-size: 18px;
+  margin-bottom: 1rem;
+  font-family: "JosefinSans-Bold", sans-serif;
+}
+.footer__column--services, .footer__column--about {
+  display: flex;
+  flex-direction: column;
+  justify-self: end;
+}
+.footer__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer__item {
+  font-size: 16px;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+.footer__form {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ccc;
+  max-width: 280px;
+  margin: 10px 0;
+}
+.footer__input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 0.95rem;
+  padding: 10px 0;
+}
+.footer__button {
+  background-color: #f77b95;
+  border: none;
+  padding: 0.6rem 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.footer__bottom {
+  display: flex;
+  justify-content: flex-end;
+  align-items: end;
+  margin-top: 3rem;
+  grid-column: 2/-1;
+}
+.footer__social {
+  display: flex;
+  gap: 1.5rem;
+  grid-column: 1/3;
+}
+.footer__social-icon {
+  font-size: 1.1rem;
+  color: #111;
+  cursor: pointer;
+}
+.footer__subscribe {
+  font-size: 24px;
+}
+.footer__to-top {
+  background-color: var(--color-accent-primary);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-self: end;
+}
+.footer__to-top-icon {
+  color: #fff;
+  font-size: 0.9rem;
+  padding-top: 10px;
+}
+.footer__button-submit {
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 895px) {
+  .footer {
+    padding: 2rem 4rem;
+  }
+  .footer__container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 50px;
+    align-items: start;
+  }
+}
+@media (max-width: 670px) {
+  .footer__container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
+.menu {
+  display: flex;
+  gap: 2rem;
+  margin-left: auto;
+}
+.menu__option {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+.menu__option:last-of-type {
+  margin-right: 2rem;
+}
+.menu__text {
+  line-height: 1;
+}
+.menu__burger::before {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .menu {
+    gap: 1rem;
+  }
+  .menu__text {
+    width: 100px;
+  }
+}
+@media (max-width: 895px) {
+  .menu {
+    display: none;
+  }
+  .menu__burger::before {
+    display: inline-block;
+  }
+}
+.login-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+@media (max-width: 895px) {
+  .login-buttons {
+    display: none;
+  }
+}
+.media {
+  justify-self: end;
+}
+.media--chart {
+  grid-row: 1/4;
+  grid-column: 2/2;
+}
+.media--picture {
+  grid-row: 1/4;
+  grid-column: 2/2;
+}
+
+@media (max-width: 1180px) {
+  .media--chart {
+    width: 400px;
+  }
+  .media--picture {
+    width: 300px;
+  }
+}
+@media (max-width: 895px) {
+  .media--chart {
+    width: 100%;
+  }
+}
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+body {
+  line-height: 1;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: "";
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+:root {
+  --color-accent-primary: rgba(18, 140, 118, 1);
+  --color-accent-secondary: rgba(245, 107, 141, 1);
+  --color-white: rgba(255, 255, 255, 1);
+  --color-interactive: rgba(51, 110, 225, 1);
+  --color-background-section: rgba(236, 244, 253, 1);
+  --color-text-base: rgba(51, 51, 51, 1);
+  --color-text-muted: rgba(153, 153, 153, 1);
+  --color-background-footer: rgba(236, 236, 236, 1);
+  --color-shadow: rgba(51, 51, 51, 0.16);
+  --color-shadow-deep: rgba(51, 51, 51, 0.4);
+  --color-hr: rgba(236, 236, 236, 1);
+}
+
+@font-face {
+  font-family: "JosefinSans-Regular";
+  src: url("../../assets/fonts/JosefinSans-Regular.ttf") format("opentype");
+}
+@font-face {
+  font-family: "JosefinSans-Bold";
+  src: url("../../assets/fonts/JosefinSans-Bold.ttf") format("opentype");
+}
+
+/*# sourceMappingURL=main.css.map */

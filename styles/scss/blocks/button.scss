@@ -1,0 +1,54 @@
+@use "../mixins/mixins.scss" as mixins;
+
+.button {
+    @include mixins.button-base;
+    @include mixins.secondary-button();
+
+    &--green {
+        @include mixins.primary-button();
+    }
+
+    &--red {
+        @include mixins.secondary-button();
+    }
+
+    &--large {
+        height: 70px;
+        width: 270px;
+    }
+
+    &--header {
+        height: 50px;
+        padding: 0px 40px;
+    }
+
+    &--view-details {
+        @include mixins.view-details-button();
+    }
+
+    &--after-gallery {
+        margin-top: 5rem;
+    }
+}
+
+@media (max-width: 1180px) {
+    .button {
+        &--large {
+            height: 55px;
+            width: 220px;
+        }
+
+        &--header {
+            height: 35px;
+            padding: 0px 25px;
+        }
+    }
+}
+
+@media (max-width: 895px) {
+    .button {
+        &--view-details {
+            height: 50px;
+        }
+    }
+}

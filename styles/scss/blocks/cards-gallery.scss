@@ -1,0 +1,21 @@
+.cards-gallery {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    grid-template-rows: auto auto;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+@media (max-width: 1180px) {
+    .cards-gallery {
+        grid-template-columns: auto auto;
+        grid-template-rows: auto;
+    }
+}
+
+@media (max-width: 895px) {
+    .cards-gallery {
+        display: flex;
+        flex-direction: column;
+    }
+}

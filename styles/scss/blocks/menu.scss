@@ -1,0 +1,46 @@
+.menu {
+    display: flex;
+    gap: 2rem;
+    margin-left: auto;
+
+    &__option {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        gap: 0.4rem;
+        cursor: pointer;
+    }
+
+    &__option:last-of-type {
+        margin-right: 2rem;
+    }
+
+    &__text {
+        line-height: 1;
+
+    }
+
+    &__burger::before {
+        display: none;
+    }
+}
+
+@media (max-width: 1180px) {
+    .menu {
+        gap: 1rem;
+
+        &__text {
+            width: 100px;
+        }
+    }
+}
+
+@media (max-width: 895px) {
+    .menu {
+        display: none;
+
+        &__burger::before {
+            display: inline-block;
+        }
+    }
+}

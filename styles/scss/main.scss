@@ -1,0 +1,29 @@
+@forward "./mixins/mixins.scss";
+@forward "./blocks/container.scss";
+@forward "./blocks/page.scss";
+@forward "./blocks/header.scss";
+@forward "./blocks/button.scss";
+@forward "./blocks/company-name.scss";
+@forward "./blocks/section.scss";
+@forward "./blocks/motto.scss";
+@forward "./blocks/card.scss";
+@forward "./blocks/cards-gallery.scss";
+@forward "./blocks/shape.scss";
+@forward "./blocks/footer.scss";
+@forward "./blocks/menu.scss";
+@forward "./blocks/login-buttons.scss";
+@forward "./blocks/media.scss";
+
+@forward "reset.scss";
+
+@forward '../scss/variables/variables.scss';
+
+@font-face {
+    font-family: 'JosefinSans-Regular';
+    src: url('../../assets/fonts/JosefinSans-Regular.ttf') format('opentype');
+}
+
+@font-face {
+    font-family: 'JosefinSans-Bold';
+    src: url('../../assets/fonts/JosefinSans-Bold.ttf') format('opentype');
+}

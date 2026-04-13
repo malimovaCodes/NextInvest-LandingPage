@@ -1,0 +1,126 @@
+@use "../mixins/mixins.scss" as mixins;
+
+.card {
+    @include mixins.card();
+    position: relative;
+
+    &__tags {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        display: flex;
+        gap: 8px;
+        z-index: 5;
+    }
+
+    &__tag {
+        background-color: rgba(255, 255, 255, 0.8);
+        font-size: 10px;
+        color: black;
+        padding: 8px;
+        line-height: 1;
+        font-family: "JosefinSans-Bold", sans-serif;
+    }
+
+    &__photo {
+        position: relative;
+        width: 100%;
+    }
+
+    &__body {
+        padding: 20px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    &__content,
+    &__details {
+        font-size: 15px;
+        width: 100%;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+        text-align: left;
+    }
+
+    &__name {
+        font-family: "JosefinSans-Bold", sans-serif;
+        font-size: 22px;
+    }
+
+    &__place {
+        color: var(--color-text-muted);
+    }
+
+    &__description {
+        padding: 20px 0;
+    }
+
+    &__raised {
+
+        font-size: 13px;
+
+        &--strong {
+            font-family: "JosefinSans-Bold", sans-serif;
+            font-size: 15px;
+            color: var(--color-accent-primary);
+        }
+    }
+
+    &__progress-bar {
+        width: 100%;
+    }
+
+    &__details {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem 0.5rem;
+        white-space: nowrap;
+    }
+
+    &__security-type,
+    &__investment,
+    &__maturity,
+    &__min-investment {
+        text-align: left;
+    }
+
+    &__security-value,
+    &__investment-value,
+    &__maturity-value,
+    &__min-investment-value {
+        text-align: right;
+        font-family: "JosefinSans-Bold", sans-serif;
+    }
+
+    &__hr {
+        width: 100%;
+        box-sizing: border-box;
+        border: none;
+        border-top: 1px solid var(--color-hr);
+        height: 0.5px;
+    }
+
+    &--hovered {
+        box-shadow: 0 80px 120px var(--color-shadow-deep);
+        position: relative;
+        z-index: 1;
+    }
+}
+
+@media (max-width: 670px) {
+    .card {
+        width: 300px;
+
+        &__details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+    }
+}

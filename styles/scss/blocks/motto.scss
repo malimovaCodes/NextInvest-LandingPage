@@ -1,0 +1,75 @@
+.motto {
+    font-size: 24px;
+
+    &--slogan {
+        max-width: 470px;
+        padding: 40px 0;
+    }
+
+    &--title {
+        font-family: "JosefinSans-Bold", sans-serif;
+        font-size: 60px;
+        max-width: 770px;
+        line-height: 70px;
+        position: relative;
+
+        &::before {
+            content: "";
+            position: absolute;
+            background-color: var(--color-interactive);
+            top: -180px;
+            left: -155px;
+            border-radius: 100%;
+            z-index: -1;
+            width: 558px;
+            height: 558px;
+            opacity: 0.5;
+        }
+    }
+}
+
+@media (max-width: 1490px) {
+    .motto {
+        &--title {
+            &::before {
+                left: -50px;
+            }
+        }
+    }
+}
+
+@media (max-width: 1180px) {
+    .motto {
+
+        font-size: 20px;
+
+        &--title {
+            font-size: 50px;
+
+            &::before {
+                top: -120px;
+                left: -70px;
+                width: 470px;
+                height: 470px;
+            }
+        }
+    }
+}
+
+@media (max-width: 670px) {
+    .motto {
+        font-size: 18px;
+
+        &--title {
+            font-size: 30px;
+            line-height: 1.5;
+
+            &::before {
+                top: -20px;
+                left: -20px;
+                width: 320px;
+                height: 320px;
+            }
+        }
+    }
+}

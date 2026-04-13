@@ -1,0 +1,21 @@
+.company-name {
+    font-family: "JosefinSans-Bold", sans-serif;
+    font-size: 24px;
+
+    &__accent {
+        color: var(--color-accent-primary);
+    }
+}
+
+@media (max-width: 1490px) {
+    .company-name {
+        width: 250px;
+    }
+}
+
+@media (max-width: 1180px) {
+    .company-name {
+        font-size: 18px;
+        width: 150px;
+    }
+}

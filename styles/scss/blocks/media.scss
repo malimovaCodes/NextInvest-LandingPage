@@ -1,0 +1,34 @@
+.media {
+
+    justify-self: end;
+
+    &--chart {
+        grid-row: 1 / 4;
+        grid-column: 2 / 2;
+    }
+
+    &--picture {
+        grid-row: 1 / 4;
+        grid-column: 2 / 2;
+    }
+}
+
+@media (max-width: 1180px) {
+    .media {
+        &--chart {
+            width: 400px;
+        }
+
+        &--picture {
+            width: 300px;
+        }
+    }
+}
+
+@media (max-width: 895px) {
+    .media {
+        &--chart {
+            width: 100%;
+        }
+    }
+}

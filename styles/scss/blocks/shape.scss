@@ -1,0 +1,62 @@
+.shape {
+    position: absolute;
+    z-index: -1;
+
+    &--triangle {
+        bottom: 0;
+        right: 0;
+        z-index: 0;
+    }
+
+    &--offerings {
+        top: 597px;
+        left: 50px;
+    }
+
+    &--investors-corner {
+        bottom: -5px;
+        left: 0;
+    }
+
+    &--investors-circle {
+        top: 0;
+        right: 90px;
+    }
+
+    &--investors-dots {
+        bottom: 170px;
+        right: 150px;
+    }
+
+    &--apply {
+        top: 140px;
+        right: 0;
+    }
+}
+
+@media (max-width: 1180px) {
+    .shape {
+
+        &-img {
+            &--triangle {
+                height: 300px;
+            }
+
+            &--offerings {
+                height: 250px;
+            }
+
+            &--investors-corner {
+                height: 300px;
+            }
+
+            &--investors-circle {
+                height: 70px;
+            }
+
+            &--apply {
+                height: 200px;
+            }
+        }
+    }
+}
